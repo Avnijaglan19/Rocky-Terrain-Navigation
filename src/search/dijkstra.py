@@ -10,7 +10,7 @@ from src.search.common import ( #import shared search utilities
     compile_run_metrics,
 )
 
-def dijkstra_search(grid: np.ndarray) -> Tuple[List[Tuple[int, int]], Dict[str, Any]]: #define the main Dijkstra search execution function
+def dijkstra_search(grid: np.ndarray, *, on_expand=None) -> Tuple[List[Tuple[int, int]], Dict[str, Any]]: #define the main Dijkstra search execution function
     start, goal = find_endpoints(grid) #locate the start and destination coordinates on the provided grid
     start_time = time.perf_counter() #record the starting timestamp using a monotonic high-resolution time
 
@@ -28,6 +28,8 @@ def dijkstra_search(grid: np.ndarray) -> Tuple[List[Tuple[int, int]], Dict[str, 
         if current in visited: #skip this entry if the node has already been expanded
             continue #continue to the next iteration
         visited.add(current) #add the current node coordinate to the finalized set
+        if on_expand is not None:
+            on_expand(current)
         nodes_explored +=1 #increment the counter of explored nodes
 
         if current == goal: #check if the goal destination has been reached

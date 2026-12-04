@@ -11,7 +11,7 @@ from src.search.common import ( #shared search functions and heuristic calculato
     compile_run_metrics,
 )
 
-def astar_search(grid: np.ndarray) -> Tuple[List[Tuple[int, int]], Dict[str, Any]]: #define the main A* search algorithm function
+def astar_search(grid: np.ndarray, *, on_expand=None) -> Tuple[List[Tuple[int, int]], Dict[str, Any]]: #define the main A* search algorithm function
     start, goal = find_endpoints(grid) #locate the start and goal coordinates within the grid
     start_time = time.perf_counter() #record the starting timestamp 
 
@@ -30,6 +30,8 @@ def astar_search(grid: np.ndarray) -> Tuple[List[Tuple[int, int]], Dict[str, Any
         if current in visited: #skip node expansion if already processed in closed set
             continue #continue to next item
         visited.add(current) #mark the coordinate as visited
+        if on_expand is not None:
+            on_expand(current)
         nodes_explored += 1 #increment the count of explored nodes
 
         if current == goal: #check if the destination city has been reached
